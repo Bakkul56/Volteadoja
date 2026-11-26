@@ -39,6 +39,7 @@ import javafx.scene.layout.StackPane;
 
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.control.ToggleGroup;
 
 /**
  * Gestiona la interfaz gráfica del juego VolteaRoja mediante JavaFX.
@@ -196,21 +197,22 @@ public class Ventana extends Application {
         BorderPane campo = new BorderPane();
         campo.getStyleClass().add("campo");
         
+        ToggleGroup objetivos = new ToggleGroup();
         
         VBox enemies = new VBox();
         enemies.setAlignment(Pos.CENTER);
         enemies.getChildren().addAll(
-                crearPersonaje("Goblin","img/characters/goblin.png"),
-                crearPersonaje("Goblin","img/characters/goblin.png"),
-                crearPersonaje("Goblin","img/characters/goblin.png")
+                crearPersonaje("Goblin","img/characters/goblin.png", objetivos),
+                crearPersonaje("Goblin","img/characters/goblin.png", objetivos),
+                crearPersonaje("Goblin","img/characters/goblin.png", objetivos)
         		);
 
         VBox party = new VBox();
         party.setAlignment(Pos.CENTER);
         party.getChildren().addAll(
-        		crearPersonaje("Wizard","img/characters/wizard.png"),
-        		crearPersonaje("Wizard","img/characters/wizard.png"),
-        		crearPersonaje("Wizard","img/characters/wizard.png")
+        		crearPersonaje("Wizard","img/characters/wizard.png", objetivos),
+        		crearPersonaje("Wizard","img/characters/wizard.png", objetivos),
+        		crearPersonaje("Wizard","img/characters/wizard.png", objetivos)
         		);
         
         
@@ -431,7 +433,7 @@ public class Ventana extends Application {
         return escena;
     }
     
-    private ToggleButton crearPersonaje(String name, String rutaImagen) {
+    private ToggleButton crearPersonaje(String name, String rutaImagen, ToggleGroup grupo) {
     
         ImageView sprite = new ImageView(getClass().getResource(rutaImagen).toExternalForm());
         sprite.setFitHeight(96);
@@ -445,6 +447,7 @@ public class Ventana extends Application {
         btn.getStyleClass().add("combatant");
         btn.setGraphic(new VBox(4, nombreLbl, barraVida, sprite));
     	
+        btn.setToggleGroup(grupo);
     	return btn;
     }
  
