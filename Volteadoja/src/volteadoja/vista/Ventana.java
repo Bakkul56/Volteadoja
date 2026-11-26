@@ -454,6 +454,7 @@ public class Ventana extends Application {
     private void escalonar(VBox columna, double desplazamiento) {
         for (int i = 0; i < columna.getChildren().size(); i++) {
             if (i % 2 == 1) columna.getChildren().get(i).setTranslateX(desplazamiento);
+            columna.getChildren().get(i).setTranslateX(desplazamiento);
         }
     }
     
