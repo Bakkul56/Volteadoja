@@ -123,3 +123,20 @@
 	-fx-background-image: url("img/bt_03_a-fill.PNG");
 }
 
+
+.combatant,
+.combatant:hover,
+.combatant:selected,
+.combatant:armed,
+.combatant:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 4;
+}
+
+.combatant:hover .sprite {
+    -fx-effect: dropshadow(gaussian, rgba(255, 215, 0, 0.4), 10, 0.3, 0, 0);
+}
+.combatant:selected .sprite {
+    -fx-effect: dropshadow(gaussian, gold, 18, 0.6, 0, 0);
+}

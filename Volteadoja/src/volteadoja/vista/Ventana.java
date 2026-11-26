@@ -37,6 +37,9 @@ import javafx.scene.Parent;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ProgressBar;
+
 /**
  * Gestiona la interfaz gráfica del juego VolteaRoja mediante JavaFX.
  *
@@ -184,17 +187,39 @@ public class Ventana extends Application {
         Juego partida = new Juego();
 
         Label lblEnemigo = new Label();
-        Label lblHeroe = new Label();
+//        Label lblHeroe = new Label();
         lblEnemigo.getStyleClass().add("personaje");
-        lblHeroe.getStyleClass().add("personaje");
+//        lblHeroe.getStyleClass().add("personaje");
 
-        actualizarCampo(partida, lblHeroe, lblEnemigo);
-
+//        actualizarCampo(partida, lblHeroe, lblEnemigo);
 
         BorderPane campo = new BorderPane();
-        campo.setLeft(lblEnemigo);
-        campo.setRight(lblHeroe);
-        campo.setPadding(new Insets(20, 60, 20, 60));
+        campo.getStyleClass().add("campo");
+        
+        
+        VBox enemies = new VBox();
+        enemies.setAlignment(Pos.CENTER);
+        enemies.getChildren().addAll(
+                crearPersonaje("Goblin","img/characters/goblin.png"),
+                crearPersonaje("Goblin","img/characters/goblin.png"),
+                crearPersonaje("Goblin","img/characters/goblin.png")
+        		);
+
+        VBox party = new VBox();
+        party.setAlignment(Pos.CENTER);
+        party.getChildren().addAll(
+        		crearPersonaje("Wizard","img/characters/wizard.png"),
+        		crearPersonaje("Wizard","img/characters/wizard.png"),
+        		crearPersonaje("Wizard","img/characters/wizard.png")
+        		);
+        
+        
+        escalonar(party, -30);
+        escalonar(enemies, 30);
+        
+        campo.setLeft(enemies);
+        campo.setRight(party);
+//        campo.setPadding(new Insets(20, 60, 20, 60));
 
         Button btnSalir = new Button("Menu");
         btnSalir.getStyleClass().add("btn");
@@ -239,7 +264,7 @@ public class Ventana extends Application {
                     sonidoVoltear.play();
                 }
                 actualizarTablero(partida, botones);
-                actualizarCampo(partida, lblHeroe, lblEnemigo);
+//                actualizarCampo(partida, lblHeroe, lblEnemigo);
 
                 /*
                  * Comprueba si el combate terminó antes de programar la resolución del turno.
@@ -271,7 +296,6 @@ public class Ventana extends Application {
     }
 
     BorderPane juego = new BorderPane();
-    campo.getStyleClass().add("campo");
     juego.setCenter(campo);
 
     StackPane panelCartas = new StackPane(tablero, btnSalir);
@@ -332,15 +356,15 @@ public class Ventana extends Application {
         Heroe h = partida.getHeroe();
         Enemigo en = partida.getEnemigo();
 
-        lblHeroe.setText(h.getNombre()
-                + "\nHP " + h.getVidaActual() + "/" + h.getVidaMaxima()
-                + "\nATQ " + h.getAtaque()
-                + "\nDEF " + h.getDefensa());
-
-        lblEnemigo.setText(en.getNombre()
-                + "\nHP " + en.getVidaActual() + "/" + en.getVidaMaxima()
-                + "\nATQ " + en.getAtaque()
-                + "\nDEF " + en.getDefensa());
+//        lblHeroe.setText(h.getNombre()
+//                + "\nHP " + h.getVidaActual() + "/" + h.getVidaMaxima()
+//                + "\nATQ " + h.getAtaque()
+//                + "\nDEF " + h.getDefensa());
+//
+//        lblEnemigo.setText(en.getNombre()
+//                + "\nHP " + en.getVidaActual() + "/" + en.getVidaMaxima()
+//                + "\nATQ " + en.getAtaque()
+//                + "\nDEF " + en.getDefensa());
     }
 
     /**
@@ -406,5 +430,28 @@ public class Ventana extends Application {
                 getClass().getResource("estilos.css").toExternalForm());
         return escena;
     }
-
+    
+    private ToggleButton crearPersonaje(String name, String rutaImagen) {
+    
+        ImageView sprite = new ImageView(getClass().getResource(rutaImagen).toExternalForm());
+        sprite.setFitHeight(96);
+        sprite.setPreserveRatio(true);
+        sprite.getStyleClass().add("sprite");
+        Label nombreLbl = new Label(name);
+        ProgressBar barraVida = new ProgressBar(1.0); 
+        
+        
+        ToggleButton btn = new ToggleButton();
+        btn.getStyleClass().add("combatant");
+        btn.setGraphic(new VBox(4, nombreLbl, barraVida, sprite));
+    	
+    	return btn;
+    }
+ 
+    private void escalonar(VBox columna, double desplazamiento) {
+        for (int i = 0; i < columna.getChildren().size(); i++) {
+            if (i % 2 == 1) columna.getChildren().get(i).setTranslateX(desplazamiento);
+        }
+    }
+    
 }
