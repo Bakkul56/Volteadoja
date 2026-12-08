@@ -259,12 +259,14 @@ public class Ventana extends Application {
                  * Comunica la selección a la lógica de la partida y obtiene su resultado.
                  */
             	Toggle seleccionado = objetivos.getSelectedToggle();
-            	if (seleccionado == null) {
+            	if (seleccionado == null && !partida.hayTurnoEnCurso()) {
             	    return;                      // no target chosen: card doesn't flip
             	}
-            	Personaje objetivo = (Personaje) seleccionado.getUserData();
+            	Personaje objetivo = (seleccionado == null)
+            	        ? null : (Personaje) seleccionado.getUserData();
             	
             	Resultado r = partida.seleccionar(f, c, objetivo);
+            	bloquearObjetivos(partida.hayTurnoEnCurso(), party, enemies);
             	
                 if (r != Resultado.INVALIDA && r != Resultado.ESPERANDO) {
                     sonidoVoltear.play();
@@ -288,8 +290,9 @@ public class Ventana extends Application {
                      */
                     PauseTransition pausa = new PauseTransition(Duration.seconds(1));
                     pausa.setOnFinished(ev -> {
-                         partida.resolverTurno();
+                        partida.resolverTurno();
                         actualizarTablero(partida, botones);
+                        bloquearObjetivos(false, party, enemies);
                     });
                     pausa.play();
                 }
@@ -450,6 +453,7 @@ public class Ventana extends Application {
         btn.setGraphic(new VBox(4, nombreLbl, barraVida, sprite));
         btn.setToggleGroup(grupo);
         btn.setUserData(p);
+        btn.setFocusTraversable(false);
         return btn;
     }
 
@@ -463,6 +467,20 @@ public class Ventana extends Application {
         for (int i = 0; i < columna.getChildren().size(); i++) {
             if (i % 2 == 1) columna.getChildren().get(i).setTranslateX(desplazamiento);
             columna.getChildren().get(i).setTranslateX(desplazamiento);
+        }
+    }
+    
+    /**
+     * Bloquea o desbloquea la selección de objetivos.
+     *
+     * @param bloquear true para impedir que se cambie el objetivo.
+     * @param columnas columnas de personajes a bloquear.
+     */
+    private void bloquearObjetivos(boolean bloquear, VBox... columnas) {
+        for (VBox columna : columnas) {
+            for (javafx.scene.Node n : columna.getChildren()) {
+                n.setMouseTransparent(bloquear);
+            }
         }
     }
     

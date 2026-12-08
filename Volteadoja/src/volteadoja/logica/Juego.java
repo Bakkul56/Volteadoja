@@ -67,6 +67,12 @@ public class Juego {
     private boolean turnoAcertado;
 
     /**
+     * Objetivo elegido al voltear la primera carta.
+     * Se mantiene fijo hasta que el turno se resuelve.
+     */
+    private Personaje objetivoActual;
+
+    /**
      * Constructor de la clase Juego.
      *
      * Prepara el tablero inicial, crea los personajes
@@ -210,8 +216,8 @@ public class Juego {
          * y espera la selección de una segunda.
          */
         if (primera == null) {
-
             primera = carta;
+            objetivoActual = objetivo;
             return Resultado.PRIMERA;
         }
 
@@ -227,7 +233,7 @@ public class Juego {
          */
         if (primera.esPareja(carta)) {
 
-        	combate.aplicarEfecto(primera, objetivo);
+        	combate.aplicarEfecto(primera, objetivoActual);
             segunda = carta;
             turnoAcertado = true;
 
@@ -246,7 +252,7 @@ public class Juego {
             Carta normal = (primera.getId() == 0)
                     ? carta : primera;
 
-            combate.aplicarEfecto(normal, objetivo);
+            combate.aplicarEfecto(normal, objetivoActual);
             segunda = carta;
             turnoAcertado = true;
 
@@ -299,6 +305,7 @@ public class Juego {
 
         primera = null;
         segunda = null;
+        objetivoActual = null;
 
         /*
          * Registra la pareja encontrada y comprueba
@@ -353,4 +360,14 @@ public class Juego {
      * @return objeto que representa al enemigo.
      */
     public List<Enemigo> getEnemigos() { return combate.getEnemigos(); }
+
+    /**
+     * Indica si hay un turno en curso, es decir, si ya se volteó
+     * la primera carta y el turno aún no se ha resuelto.
+     *
+     * @return true desde la primera carta hasta resolverTurno().
+     */
+    public boolean hayTurnoEnCurso() {
+        return primera != null;
+    }
 }

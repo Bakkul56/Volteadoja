@@ -83,11 +83,11 @@ public class Combate {
      * Los efectos disponibles son:
      *
      * <ul>
-     *     <li>DANO: causa daño al enemigo.</li>
-     *     <li>VENENO: causa daño directo al enemigo.</li>
-     *     <li>CURACION: recupera la vida del héroe.</li>
-     *     <li>ESCUDO: aumenta la defensa del héroe.</li>
-     *     <li>DEBILIDAD: reduce el ataque del enemigo.</li>
+     *     <li>DANO: causa daño al objetivo.</li>
+     *     <li>VENENO: causa daño directo al objetivo.</li>
+     *     <li>CURACION: recupera la vida del objetivo.</li>
+     *     <li>ESCUDO: aumenta la defensa del objetivo.</li>
+     *     <li>DEBILIDAD: reduce el ataque del objetivo.</li>
      * </ul>
      *
      * Los efectos de escudo y debilidad utilizan la quinta
@@ -96,7 +96,10 @@ public class Combate {
      * Si la habilidad no está implementada, se muestra
      * un mensaje informativo en la consola.
      *
+     * Si el objetivo es nulo o está derrotado, la habilidad se pierde.
+     *
      * @param carta carta cuyo efecto será aplicado.
+     * @param objetivo personaje que recibe el efecto, sea héroe o enemigo.
      */
     public void aplicarEfecto(Carta carta, Personaje objetivo) {
 
