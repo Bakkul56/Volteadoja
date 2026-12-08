@@ -154,7 +154,7 @@ public class Combate {
         System.out.println("\nTurno de los enemigos:");
         for (Enemigo enemigo : enemigos) {
             Heroe objetivo = primerVivo(heroes);
-            if (objetivo == null) return;          // party wiped out
+            if (objetivo == null) return;          // Si todos mueren
             if (!enemigo.estaVivo()) continue;
             System.out.println(enemigo.getNombre() + " ataca a " + objetivo.getNombre());
             objetivo.recibirDanio(enemigo.atacar());

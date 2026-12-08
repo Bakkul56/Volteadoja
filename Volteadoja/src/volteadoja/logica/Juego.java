@@ -4,6 +4,7 @@ import volteadoja.modelo.Carta;
 import volteadoja.modelo.Mazo;
 import volteadoja.modelo.Heroe;
 import volteadoja.modelo.Enemigo;
+import java.util.List;
 
 /**
  * Gestiona la lógica principal del juego VolteaRoja.
@@ -78,16 +79,17 @@ public class Juego {
 
         repartir();
 
-        Heroe arthur = new Heroe(
-                "Arthur", "Guerrero", 100, 20, 8
-            );
+        List<Heroe> heroes = List.of(
+                new Heroe("Arthur",  "Guerrero", 100, 20, 8),
+                new Heroe("Merlin",  "Mago",      70, 25, 4),
+                new Heroe("Morgana", "Mago",      70, 25, 4));
 
-        Enemigo goblin = new Enemigo(
-                "Goblin", "Monstruo", 60, 15, 3
-            );
+        List<Enemigo> enemigos = List.of(
+                new Enemigo("Goblin 1", "Monstruo", 40, 8, 2),
+                new Enemigo("Goblin 2", "Monstruo", 40, 8, 2),
+                new Enemigo("Goblin 3", "Monstruo", 40, 8, 2));
 
-        combate = new Combate(arthur, goblin);
-
+        combate = new Combate(heroes, enemigos);
         turnos = 0;
     }
 
@@ -339,11 +341,7 @@ public class Juego {
      *
      * @return objeto que representa al héroe.
      */
-    public Heroe getHeroe() {
-
-        return combate.getHeroe();
-    }
-
+    public List<Heroe> getHeroes()     { return combate.getHeroes(); }
     /**
      * Obtiene el enemigo que participa en el combate.
      *
@@ -352,8 +350,5 @@ public class Juego {
      *
      * @return objeto que representa al enemigo.
      */
-    public Enemigo getEnemigo() {
-
-        return combate.getEnemigo();
-    }
+    public List<Enemigo> getEnemigos() { return combate.getEnemigos(); }
 }
