@@ -210,9 +210,9 @@ public class Ventana extends Application {
         VBox party = new VBox();
         party.setAlignment(Pos.CENTER);
         party.getChildren().addAll(
-        		crearPersonaje("Wizard","img/characters/wizard.png", objetivos),
-        		crearPersonaje("Wizard","img/characters/wizard.png", objetivos),
-        		crearPersonaje("Wizard","img/characters/wizard.png", objetivos)
+        		crearPersonaje("Mago","img/characters/mago.png", objetivos),
+        		crearPersonaje("Mago","img/characters/mago.png", objetivos),
+        		crearPersonaje("Mago","img/characters/mago.png", objetivos)
         		);
         
         
