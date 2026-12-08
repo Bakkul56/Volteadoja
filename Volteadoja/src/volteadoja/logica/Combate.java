@@ -4,6 +4,9 @@ import volteadoja.modelo.Carta;
 import volteadoja.modelo.Heroe;
 import volteadoja.modelo.Enemigo;
 
+import java.util.List;
+import volteadoja.modelo.Personaje;
+
 /**
  * Gestiona la lógica del combate dentro del juego VolteaRoja.
  *
@@ -155,31 +158,29 @@ public class Combate {
         }
     }
 
-    /**
-     * Comprueba si se ha alcanzado la condición de victoria.
-     *
-     * La victoria se determina cuando el enemigo
-     * deja de estar vivo.
-     *
-     * @return true si el enemigo ha sido derrotado;
-     *         false si continúa con vida.
-     */
-    public boolean victoria() {
-        return !enemigo.estaVivo();
+    public Combate(List<Heroe> heroes, List<Enemigo> enemigos) {
+        this.heroes = heroes;
+        this.enemigos = enemigos;
     }
 
-    /**
-     * Comprueba si se ha alcanzado la condición de derrota.
-     *
-     * La derrota se determina cuando el héroe
-     * deja de estar vivo.
-     *
-     * @return true si el héroe ha sido derrotado;
-     *         false si continúa con vida.
-     */
-    public boolean derrota() {
-        return !heroe.estaVivo();
+    /** Atajo para combates 1 contra 1 (útil en las pruebas). */
+    public Combate(Heroe heroe, Enemigo enemigo) {
+        this(List.of(heroe), List.of(enemigo));
     }
+
+    public List<Heroe> getHeroes()     { return heroes; }
+    public List<Enemigo> getEnemigos() { return enemigos; }
+
+    /** Devuelve el primer personaje vivo de la lista, o null si todos murieron. */
+    private <T extends Personaje> T primerVivo(List<T> lista) {
+        for (T p : lista) {
+            if (p.estaVivo()) return p;
+        }
+        return null;
+    }
+
+    public boolean victoria() { return primerVivo(enemigos) == null; }
+    public boolean derrota()  { return primerVivo(heroes) == null; }
 
     /**
      * Muestra el estado actual del combate en la consola.
@@ -195,4 +196,7 @@ public class Combate {
         heroe.mostrarEstado();
         enemigo.mostrarEstado();
     }
+    
+    
+    
 }
