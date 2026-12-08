@@ -5,6 +5,7 @@ import volteadoja.modelo.Mazo;
 import volteadoja.modelo.Heroe;
 import volteadoja.modelo.Enemigo;
 import java.util.List;
+import volteadoja.modelo.Personaje;
 
 /**
  * Gestiona la lógica principal del juego VolteaRoja.
@@ -176,10 +177,11 @@ public class Juego {
      *
      * @param fila fila de la carta seleccionada.
      * @param columna columna de la carta seleccionada.
+     * @param objetivo personaje elegido como objetivo de la carta.
      * @return resultado obtenido durante la selección.
      * @see Resultado
      */
-    public Resultado seleccionar(int fila, int columna) {
+    public Resultado seleccionar(int fila, int columna, Personaje objetivo) {
 
         /*
          * Comprueba si existe un turno pendiente
@@ -225,7 +227,7 @@ public class Juego {
          */
         if (primera.esPareja(carta)) {
 
-            combate.aplicarEfecto(primera);
+        	combate.aplicarEfecto(primera, objetivo);
             segunda = carta;
             turnoAcertado = true;
 
@@ -244,7 +246,7 @@ public class Juego {
             Carta normal = (primera.getId() == 0)
                     ? carta : primera;
 
-            combate.aplicarEfecto(normal);
+            combate.aplicarEfecto(normal, objetivo);
             segunda = carta;
             turnoAcertado = true;
 

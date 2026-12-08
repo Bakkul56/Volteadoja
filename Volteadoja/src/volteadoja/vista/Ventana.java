@@ -44,6 +44,7 @@ import javafx.scene.control.ToggleGroup;
 import java.util.Map;
 import java.util.HashMap;
 import  volteadoja.modelo.Personaje;
+import javafx.scene.control.Toggle;
 
 /**
  * Gestiona la interfaz gráfica del juego VolteaRoja mediante JavaFX.
@@ -257,7 +258,14 @@ public class Ventana extends Application {
                 /*
                  * Comunica la selección a la lógica de la partida y obtiene su resultado.
                  */
-                Resultado r = partida.seleccionar(f, c);
+            	Toggle seleccionado = objetivos.getSelectedToggle();
+            	if (seleccionado == null) {
+            	    return;                      // no target chosen: card doesn't flip
+            	}
+            	Personaje objetivo = (Personaje) seleccionado.getUserData();
+            	
+            	Resultado r = partida.seleccionar(f, c, objetivo);
+            	
                 if (r != Resultado.INVALIDA && r != Resultado.ESPERANDO) {
                     sonidoVoltear.play();
                 }
@@ -441,6 +449,7 @@ public class Ventana extends Application {
         btn.getStyleClass().add("combatant");
         btn.setGraphic(new VBox(4, nombreLbl, barraVida, sprite));
         btn.setToggleGroup(grupo);
+        btn.setUserData(p);
         return btn;
     }
 

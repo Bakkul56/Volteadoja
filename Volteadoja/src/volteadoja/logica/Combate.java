@@ -98,11 +98,13 @@ public class Combate {
      *
      * @param carta carta cuyo efecto será aplicado.
      */
-    public void aplicarEfecto(Carta carta) {
+    public void aplicarEfecto(Carta carta, Personaje objetivo) {
 
-    	Heroe heroe = primerVivo(heroes);
-    	Enemigo enemigo = primerVivo(enemigos);
-    	if (heroe == null || enemigo == null) return;
+        Heroe heroe = (objetivo instanceof Heroe h && h.estaVivo())
+                ? h : primerVivo(heroes);
+        Enemigo enemigo = (objetivo instanceof Enemigo e && e.estaVivo())
+                ? e : primerVivo(enemigos);
+        if (heroe == null || enemigo == null) return;
     	
         System.out.println("\nHabilidad activada: "
                 + carta.getNombre());
