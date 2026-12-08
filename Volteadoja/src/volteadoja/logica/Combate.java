@@ -6,6 +6,7 @@ import volteadoja.modelo.Enemigo;
 
 import java.util.List;
 import volteadoja.modelo.Personaje;
+import java.util.Random;
 
 /**
  * Gestiona la lógica del combate dentro del juego VolteaRoja.
@@ -29,31 +30,20 @@ public class Combate {
      * Enemigos a los que se enfrenta el grupo durante el combate.
      */
     private List<Enemigo> enemigos;
-
+    
     /**
-     * Constructor de la clase Combate.
-     *
-     * Inicializa los grupos de personajes que participarán
-     * en el enfrentamiento.
-     *
-     * @param heroes personajes controlados por el jugador.
-     * @param enemigos personajes adversarios de los héroes.
+     * Generador aleatorio para los ataques de los enemigos.
      */
+    private Random rng;
+
     public Combate(List<Heroe> heroes, List<Enemigo> enemigos) {
-        this.heroes = heroes;
-        this.enemigos = enemigos;
+        this(heroes, enemigos, new Random());
     }
 
-    /**
-     * Atajo para crear un combate de uno contra uno.
-     *
-     * Útil en las pruebas unitarias.
-     *
-     * @param heroe personaje controlado por el jugador.
-     * @param enemigo personaje adversario del héroe.
-     */
-    public Combate(Heroe heroe, Enemigo enemigo) {
-        this(List.of(heroe), List.of(enemigo));
+    public Combate(List<Heroe> heroes, List<Enemigo> enemigos, Random rng) {
+        this.heroes = heroes;
+        this.enemigos = enemigos;
+        this.rng = rng;
     }
 
     /**
@@ -146,9 +136,14 @@ public class Combate {
     public void turnoEnemigo() {
         System.out.println("\nTurno de los enemigos:");
         for (Enemigo enemigo : enemigos) {
-            Heroe objetivo = primerVivo(heroes);
-            if (objetivo == null) return;          // Si todos mueren
             if (!enemigo.estaVivo()) continue;
+            Heroe objetivo = primerVivo(heroes);
+            if (objetivo == null) return;
+            if (!enemigo.acierta(rng)) {
+                System.out.println(enemigo.getNombre() + " ataca a "
+                        + objetivo.getNombre() + "... y falla!");
+                continue;
+            }
             System.out.println(enemigo.getNombre() + " ataca a " + objetivo.getNombre());
             objetivo.recibirDanio(enemigo.atacar());
         }
