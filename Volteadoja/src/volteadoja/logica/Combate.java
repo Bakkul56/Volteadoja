@@ -88,6 +88,10 @@ public class Combate {
      */
     public void aplicarEfecto(Carta carta) {
 
+    	Heroe heroe = primerVivo(heroes);
+    	Enemigo enemigo = primerVivo(enemigos);
+    	if (heroe == null || enemigo == null) return;
+    	
         System.out.println("\nHabilidad activada: "
                 + carta.getNombre());
 
@@ -147,14 +151,13 @@ public class Combate {
      * sobre el héroe.
      */
     public void turnoEnemigo() {
-
-        if (enemigo.estaVivo() && heroe.estaVivo()) {
-
-            System.out.println("\nTurno del enemigo:");
-
-            int danio = enemigo.atacar();
-
-            heroe.recibirDanio(danio);
+        System.out.println("\nTurno de los enemigos:");
+        for (Enemigo enemigo : enemigos) {
+            Heroe objetivo = primerVivo(heroes);
+            if (objetivo == null) return;          // party wiped out
+            if (!enemigo.estaVivo()) continue;
+            System.out.println(enemigo.getNombre() + " ataca a " + objetivo.getNombre());
+            objetivo.recibirDanio(enemigo.atacar());
         }
     }
 
