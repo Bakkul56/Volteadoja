@@ -158,20 +158,18 @@ public class Combate {
         }
     }
 
+    private List<Heroe> heroes;
+    private List<Enemigo> enemigos;
+    
     public Combate(List<Heroe> heroes, List<Enemigo> enemigos) {
         this.heroes = heroes;
         this.enemigos = enemigos;
     }
 
-    /** Atajo para combates 1 contra 1 (útil en las pruebas). */
-    public Combate(Heroe heroe, Enemigo enemigo) {
-        this(List.of(heroe), List.of(enemigo));
-    }
-
     public List<Heroe> getHeroes()     { return heroes; }
     public List<Enemigo> getEnemigos() { return enemigos; }
 
-    /** Devuelve el primer personaje vivo de la lista, o null si todos murieron. */
+    /// devuelve el primer personaje vivo de la lista, o null si todos murieron.
     private <T extends Personaje> T primerVivo(List<T> lista) {
         for (T p : lista) {
             if (p.estaVivo()) return p;
