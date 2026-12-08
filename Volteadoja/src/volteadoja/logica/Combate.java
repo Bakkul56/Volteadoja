@@ -100,56 +100,35 @@ public class Combate {
      */
     public void aplicarEfecto(Carta carta, Personaje objetivo) {
 
-        Heroe heroe = (objetivo instanceof Heroe h && h.estaVivo())
-                ? h : primerVivo(heroes);
-        Enemigo enemigo = (objetivo instanceof Enemigo e && e.estaVivo())
-                ? e : primerVivo(enemigos);
-        if (heroe == null || enemigo == null) return;
-    	
-        System.out.println("\nHabilidad activada: "
-                + carta.getNombre());
+        if (objetivo == null || !objetivo.estaVivo()) {
+            System.out.println("Objetivo no válido: la habilidad se pierde.");
+            return;
+        }
+
+        System.out.println("\nHabilidad activada: " + carta.getNombre()
+                + " sobre " + objetivo.getNombre());
 
         switch (carta.getEfecto()) {
 
             case "DANO":
             case "VENENO":
-
-                System.out.println("La habilidad causa daño.");
-
-                enemigo.recibirDanio(carta.getPoder());
-
+                objetivo.recibirDanio(carta.getPoder());
                 break;
 
             case "CURACION":
-
-                System.out.println("El heroe recupera vida.");
-
-                heroe.curar(carta.getPoder());
-
+                objetivo.curar(carta.getPoder());
                 break;
 
             case "ESCUDO":
-
-                System.out.println("El heroe se protege.");
-
-                heroe.aumentarDefensa(carta.getPoder() / 5);
-
+                objetivo.aumentarDefensa(carta.getPoder() / 5);
                 break;
 
             case "DEBILIDAD":
-
-                System.out.println("El enemigo se debilita.");
-
-                enemigo.reducirAtaque(carta.getPoder() / 5);
-
+                objetivo.reducirAtaque(carta.getPoder() / 5);
                 break;
 
             default:
-
-                System.out.println(
-                    "Esta habilidad aun no esta implementada."
-                );
-
+                System.out.println("Esta habilidad aun no esta implementada.");
                 break;
         }
     }
