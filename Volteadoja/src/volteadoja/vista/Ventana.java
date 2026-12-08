@@ -41,6 +41,10 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.ToggleGroup;
 
+import java.util.Map;
+import java.util.HashMap;
+import  volteadoja.modelo.Personaje;
+
 /**
  * Gestiona la interfaz gráfica del juego VolteaRoja mediante JavaFX.
  *
@@ -187,34 +191,26 @@ public class Ventana extends Application {
 
         Juego partida = new Juego();
 
-        Label lblEnemigo = new Label();
-//        Label lblHeroe = new Label();
-        lblEnemigo.getStyleClass().add("personaje");
-//        lblHeroe.getStyleClass().add("personaje");
 
-//        actualizarCampo(partida, lblHeroe, lblEnemigo);
 
         BorderPane campo = new BorderPane();
         campo.getStyleClass().add("campo");
         
         ToggleGroup objetivos = new ToggleGroup();
         
+        Map<Personaje, ProgressBar> barras = new HashMap<>();
+
         VBox enemies = new VBox();
         enemies.setAlignment(Pos.CENTER);
-        enemies.getChildren().addAll(
-                crearPersonaje("Goblin","img/characters/goblin.png", objetivos),
-                crearPersonaje("Goblin","img/characters/goblin.png", objetivos),
-                crearPersonaje("Goblin","img/characters/goblin.png", objetivos)
-        		);
+        for (Enemigo en : partida.getEnemigos()) {
+            enemies.getChildren().add(crearPersonaje(en, objetivos, barras));
+        }
 
         VBox party = new VBox();
         party.setAlignment(Pos.CENTER);
-        party.getChildren().addAll(
-        		crearPersonaje("Mago","img/characters/mago.png", objetivos),
-        		crearPersonaje("Mago","img/characters/mago.png", objetivos),
-        		crearPersonaje("Mago","img/characters/mago.png", objetivos)
-        		);
-        
+        for (Heroe h : partida.getHeroes()) {
+            party.getChildren().add(crearPersonaje(h, objetivos, barras));
+        }
         
         escalonar(party, -30);
         escalonar(enemies, 30);
@@ -266,7 +262,7 @@ public class Ventana extends Application {
                     sonidoVoltear.play();
                 }
                 actualizarTablero(partida, botones);
-//                actualizarCampo(partida, lblHeroe, lblEnemigo);
+                actualizarCampo(barras);
 
                 /*
                  * Comprueba si el combate terminó antes de programar la resolución del turno.
@@ -345,30 +341,19 @@ public class Ventana extends Application {
     }
     
     /**
-     * Actualiza las estadísticas visibles del héroe y del enemigo.
+     * Actualiza las barras de vida de todos los personajes.
      *
-     * Muestra el nombre, la vida actual y máxima, el ataque y la defensa
-     * de cada personaje.
+     * Cada barra muestra la proporción entre la vida actual
+     * y la vida máxima de su personaje.
      *
-     * @param partida partida que contiene los personajes del combate.
-     * @param lblHeroe etiqueta que muestra las estadísticas del héroe.
-     * @param lblEnemigo etiqueta que muestra las estadísticas del enemigo.
+     * @param barras barra de vida asociada a cada personaje.
      */
-    private void actualizarCampo(Juego partida, Label lblHeroe, Label lblEnemigo) {
-        Heroe h = partida.getHeroe();
-        Enemigo en = partida.getEnemigo();
-
-//        lblHeroe.setText(h.getNombre()
-//                + "\nHP " + h.getVidaActual() + "/" + h.getVidaMaxima()
-//                + "\nATQ " + h.getAtaque()
-//                + "\nDEF " + h.getDefensa());
-//
-//        lblEnemigo.setText(en.getNombre()
-//                + "\nHP " + en.getVidaActual() + "/" + en.getVidaMaxima()
-//                + "\nATQ " + en.getAtaque()
-//                + "\nDEF " + en.getDefensa());
+    private void actualizarCampo(Map<Personaje, ProgressBar> barras) {
+        for (Map.Entry<Personaje, ProgressBar> e : barras.entrySet()) {
+            Personaje p = e.getKey();
+            e.getValue().setProgress((double) p.getVidaActual() / p.getVidaMaxima());
+        }
     }
-
     /**
      * Crea la pantalla final de victoria o derrota.
      *
@@ -433,22 +418,36 @@ public class Ventana extends Application {
         return escena;
     }
     
-    private ToggleButton crearPersonaje(String name, String rutaImagen, ToggleGroup grupo) {
-    
-        ImageView sprite = new ImageView(getClass().getResource(rutaImagen).toExternalForm());
+    /**
+     * Crea el botón que representa a un personaje en el campo de batalla.
+     *
+     * @param p personaje representado.
+     * @param grupo grupo de selección de objetivos.
+     * @param barras mapa donde se registra la barra de vida del personaje.
+     * @return botón con el nombre, la barra de vida y el sprite.
+     */
+    private ToggleButton crearPersonaje(Personaje p, ToggleGroup grupo,
+            Map<Personaje, ProgressBar> barras) {
+        ImageView sprite = new ImageView(getClass().getResource(rutaSprite(p)).toExternalForm());
         sprite.setFitHeight(96);
         sprite.setPreserveRatio(true);
         sprite.getStyleClass().add("sprite");
-        Label nombreLbl = new Label(name);
-        ProgressBar barraVida = new ProgressBar(1.0); 
-        
-        
+
+        Label nombreLbl = new Label(p.getNombre());
+        ProgressBar barraVida = new ProgressBar(1.0);
+        barras.put(p, barraVida);
+
         ToggleButton btn = new ToggleButton();
         btn.getStyleClass().add("combatant");
         btn.setGraphic(new VBox(4, nombreLbl, barraVida, sprite));
-    	
         btn.setToggleGroup(grupo);
-    	return btn;
+        return btn;
+    }
+
+    private String rutaSprite(Personaje p) {
+        if (p instanceof Enemigo) return "img/characters/Goblin.png";
+        if (((Heroe) p).getClase().equals("Guerrero")) return "img/characters/Knight.png";
+        return "img/characters/mago.png";
     }
  
     private void escalonar(VBox columna, double desplazamiento) {

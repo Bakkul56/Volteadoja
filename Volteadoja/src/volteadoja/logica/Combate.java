@@ -21,45 +21,57 @@ import volteadoja.modelo.Personaje;
 public class Combate {
 
     /**
-     * Héroe controlado por el jugador durante el combate.
+     * Héroes controlados por el jugador durante el combate.
      */
-    private Heroe heroe;
+    private List<Heroe> heroes;
 
     /**
-     * Enemigo al que se enfrenta el héroe durante el combate.
+     * Enemigos a los que se enfrenta el grupo durante el combate.
      */
-    private Enemigo enemigo;
+    private List<Enemigo> enemigos;
 
     /**
      * Constructor de la clase Combate.
      *
-     * Inicializa los personajes que participarán
+     * Inicializa los grupos de personajes que participarán
      * en el enfrentamiento.
+     *
+     * @param heroes personajes controlados por el jugador.
+     * @param enemigos personajes adversarios de los héroes.
+     */
+    public Combate(List<Heroe> heroes, List<Enemigo> enemigos) {
+        this.heroes = heroes;
+        this.enemigos = enemigos;
+    }
+
+    /**
+     * Atajo para crear un combate de uno contra uno.
+     *
+     * Útil en las pruebas unitarias.
      *
      * @param heroe personaje controlado por el jugador.
      * @param enemigo personaje adversario del héroe.
      */
     public Combate(Heroe heroe, Enemigo enemigo) {
-        this.heroe = heroe;
-        this.enemigo = enemigo;
+        this(List.of(heroe), List.of(enemigo));
     }
 
     /**
-     * Obtiene el héroe que participa en el combate.
+     * Obtiene los héroes que participan en el combate.
      *
-     * @return objeto que representa al héroe.
+     * @return lista de héroes.
      */
-    public Heroe getHeroe() {
-        return heroe;
+    public List<Heroe> getHeroes() {
+        return heroes;
     }
 
     /**
-     * Obtiene el enemigo que participa en el combate.
+     * Obtiene los enemigos que participan en el combate.
      *
-     * @return objeto que representa al enemigo.
+     * @return lista de enemigos.
      */
-    public Enemigo getEnemigo() {
-        return enemigo;
+    public List<Enemigo> getEnemigos() {
+        return enemigos;
     }
 
     /**
@@ -141,14 +153,11 @@ public class Combate {
     }
 
     /**
-     * Ejecuta el turno correspondiente al enemigo.
+     * Ejecuta el turno de los enemigos.
      *
-     * Antes de realizar el ataque, comprueba que tanto
-     * el héroe como el enemigo continúen con vida.
-     *
-     * Si ambos personajes están vivos, obtiene el daño
-     * producido por el ataque del enemigo y lo aplica
-     * sobre el héroe.
+     * Cada enemigo vivo ataca al primer héroe vivo.
+     * El turno termina antes si todos los héroes
+     * han sido derrotados.
      */
     public void turnoEnemigo() {
         System.out.println("\nTurno de los enemigos:");
@@ -161,18 +170,13 @@ public class Combate {
         }
     }
 
-    private List<Heroe> heroes;
-    private List<Enemigo> enemigos;
-    
-    public Combate(List<Heroe> heroes, List<Enemigo> enemigos) {
-        this.heroes = heroes;
-        this.enemigos = enemigos;
-    }
-
-    public List<Heroe> getHeroes()     { return heroes; }
-    public List<Enemigo> getEnemigos() { return enemigos; }
-
-    /// devuelve el primer personaje vivo de la lista, o null si todos murieron.
+    /**
+     * Devuelve el primer personaje vivo de la lista.
+     *
+     * @param <T> tipo de personaje (Heroe o Enemigo).
+     * @param lista personajes a revisar.
+     * @return el primer personaje vivo, o null si todos murieron.
+     */
     private <T extends Personaje> T primerVivo(List<T> lista) {
         for (T p : lista) {
             if (p.estaVivo()) return p;
@@ -194,8 +198,12 @@ public class Combate {
 
         System.out.println("\n=== ESTADO DEL COMBATE ===");
 
-        heroe.mostrarEstado();
-        enemigo.mostrarEstado();
+        for (Heroe h : heroes) {
+            h.mostrarEstado();
+        }
+        for (Enemigo e : enemigos) {
+            e.mostrarEstado();
+        }
     }
     
     
