@@ -85,9 +85,9 @@ public class Juego {
                 new Heroe("Morgana", "Mago",      70, 25, 4));
 
         List<Enemigo> enemigos = List.of(
-                new Enemigo("Goblin 1", "Monstruo", 40, 8, 2),
-                new Enemigo("Goblin 2", "Monstruo", 40, 8, 2),
-                new Enemigo("Goblin 3", "Monstruo", 40, 8, 2));
+                new Enemigo("Goblin 1", "Monstruo", 40, 12, 2),
+                new Enemigo("Goblin 2", "Monstruo", 40, 12, 2),
+                new Enemigo("Goblin 3", "Monstruo", 40, 12, 2));
 
         combate = new Combate(heroes, enemigos);
         turnos = 0;
